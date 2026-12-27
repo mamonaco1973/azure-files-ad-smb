@@ -60,13 +60,24 @@ az storage account keys renew -g "$(dir_out resource_group)" \
   -n "$(srv_out storage_account)" --key key1 --key-type kerb -o none
 ```
 
-The DC still hands out tickets, but Azure can't open them. In testing, both
-users were refused straight away:
+The DC still hands out tickets, but Azure can't open them. New mounts fail
+for every user. On Linux it is immediate:
 
 ```
 mount error(5): Input/output error
 CIFS: VFS: failed to create a new SMB session with Kerberos: -5
 ```
+
+Windows retries for about a minute first:
+
+```
+System error 1396 has occurred.
+
+The target account name is incorrect.
+```
+
+A Windows session that already has the share open can keep working: it was
+let in before the key changed. Sign out and back in to see the error.
 
 `./join-storage.sh` makes a new key, gives it to both sides, and everything
 works again.

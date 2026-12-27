@@ -71,6 +71,8 @@ function Receive-AsUser($user, $deadline) {
 # Separate logons, so the two can run side by side.
 Start-AsUser 'edavis' '@EDAVIS@'
 Start-AsUser 'akumar' '@AKUMAR@'
-$deadline = (Get-Date).AddSeconds(90)
+# Usually under 30 seconds. Windows can stall for a minute or more on a server
+# that refused it recently, as after the README's "See it break".
+$deadline = (Get-Date).AddSeconds(180)
 Receive-AsUser 'edavis' $deadline
 Receive-AsUser 'akumar' $deadline
