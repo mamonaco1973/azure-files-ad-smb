@@ -6,6 +6,7 @@
 # from kinit, and prints what each one could do as NAME=VALUE lines.
 # ==============================================================================
 
+# No -e: a refused mount or write is a result to report, not a script error.
 set -uo pipefail
 
 FQDN='@FQDN@'
