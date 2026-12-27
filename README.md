@@ -125,7 +125,7 @@ cd azure-files-ad-smb
 ./apply.sh
 ```
 
-It takes about **@BUILD@**. The Windows VM's domain join and restart is
+It takes about **18 minutes**. The Windows VM's domain join and restart is
 the longest single wait.
 
 RDP and SSH to the two client VMs are open only to the public IP of the
@@ -138,7 +138,36 @@ as `edavis` and `akumar` on both clients, mounts the share, and tries the same
 things as each. It never uses the storage key. Real output:
 
 ```
-@OUTPUT@
+============================================================
+Azure Files with Samba AD - Validation Output
+============================================================
+
+ 1. Storage account: AD DS sign-in on, no public access       PASS
+ 2. Samba DC has its computer account, AES tickets only       PASS
+ 3. Azure and Samba agree on the account's SID                PASS
+ 4. Windows: smbad26kp3av0 resolves to 10.0.0.6               PASS
+ 5. Windows: edavis maps the share, no key                    PASS
+ 6. Windows: edavis holds an AES-256 Kerberos ticket for it   PASS
+ 7. Windows: edavis writes to projects                        PASS
+ 8. Windows: akumar maps the share, no key                    PASS
+ 9. Windows: akumar reads projects                            PASS
+10. Windows: akumar can't write to projects                   PASS
+11. Windows: akumar can't open payroll                        PASS
+12. Linux: smbad26kp3av0 resolves to 10.0.0.6                 PASS
+13. Linux: edavis mounts with sec=krb5                        PASS
+14. Linux: edavis holds an AES-256 Kerberos ticket for it     PASS
+15. Linux: edavis writes to projects                          PASS
+16. Linux: akumar reads projects                              PASS
+17. Linux: akumar can't write to projects                     PASS
+18. Linux: akumar can't open payroll                          PASS
+
+Share:           \\smbad26kp3av0.file.core.windows.net\shared
+Windows (RDP):   files-win-26kp3av0.centralus.cloudapp.azure.com
+Linux (SSH):     files-linux-26kp3av0.centralus.cloudapp.azure.com
+Sign in as:      MCLOUD\edavis or MCLOUD\akumar
+Passwords:       Key Vault files-ad-x2grf8xt, <user>-credentials
+
+All 18 checks passed.
 ```
 
 ## Try it yourself
@@ -180,7 +209,7 @@ but Azure Files sees `edavis`.
 ./destroy.sh
 ```
 
-It takes about **@DESTROY@**. The script then asks Azure whether anything is
+It takes about **5 minutes**. The script then asks Azure whether anything is
 left: both resource groups, anything tagged `lab=azure-files-ad-smb`, and the
 Key Vault, which Azure otherwise keeps for 90 days after a delete.
 
