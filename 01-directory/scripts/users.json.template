@@ -1,0 +1,55 @@
+{
+  "domain": {
+    "dnsZone": "${DNS_ZONE}",
+    "netbios": "${NETBIOS}",
+    "userBaseDn": "${USER_BASE_DN}"
+  },
+  "groups": [
+    { "name": "mcloud-users", "gidNumber": 10001 },
+    { "name": "us",           "gidNumber": 10002 },
+    { "name": "india",        "gidNumber": 10003 },
+    { "name": "linux-admins", "gidNumber": 10004 }
+  ],
+  "users": [
+    {
+      "username": "jsmith",
+      "givenName": "John",
+      "surname": "Smith",
+      "password": "${passwords["jsmith"]}",
+      "uidNumber": 10001,
+      "gidNumber": 10001,
+      "primaryGroup": "mcloud-users",
+      "extraGroups": ["us", "linux-admins", "Domain Admins"]
+    },
+    {
+      "username": "edavis",
+      "givenName": "Emily",
+      "surname": "Davis",
+      "password": "${passwords["edavis"]}",
+      "uidNumber": 10002,
+      "gidNumber": 10001,
+      "primaryGroup": "mcloud-users",
+      "extraGroups": ["us"]
+    },
+    {
+      "username": "rpatel",
+      "givenName": "Raj",
+      "surname": "Patel",
+      "password": "${passwords["rpatel"]}",
+      "uidNumber": 10003,
+      "gidNumber": 10001,
+      "primaryGroup": "mcloud-users",
+      "extraGroups": ["india", "linux-admins", "Domain Admins"]
+    },
+    {
+      "username": "akumar",
+      "givenName": "Amit",
+      "surname": "Kumar",
+      "password": "${passwords["akumar"]}",
+      "uidNumber": 10004,
+      "gidNumber": 10001,
+      "primaryGroup": "mcloud-users",
+      "extraGroups": ["india"]
+    }
+  ]
+}
